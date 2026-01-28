@@ -12,19 +12,523 @@ module Plazucchini
   define_setting :base_url, "http://api.plazi.org"
   define_setting :mailto, ENV["PLAZI_API_EMAIL"]
 
-  # Treatments for taxon
+
+  # Authors Described Species
   #
-  # @param genus [String, Array] The genus of the treatment
-  # @param species [Array, Integer] The species of the treatment
-  # @param limit [nil, Int] The optional result limit
+  # @param author [String] The author (default: Agosti, D)
+  # @param limit [nil, Integer] The optional result limit
   # @param order_mode [nil, String] The optional sort order (ASC, DESC, nil)
   # @param verbose [Boolean] Print headers to STDOUT
   #
-  # @return [Hash] A hash with verification results
-  def self.treatments_for_taxon(genus: nil, species: nil, limit: nil, order_mode: nil, verbose: false)
-    endpoint = "/v1/Taxon/TreatmentsForTaxon"
-    Request.new(endpoint: endpoint, method: :get, format: :json, genus: genus, species: species,
+  # @return [Array] An array with the authors' described species
+  def self.authors_described_species(author: nil, limit: nil, order_mode: nil, verbose: false)
+    endpoint = "/v1/Authors/DescribedSpecies"
+    Request.new(endpoint: endpoint, method: :get, format: :json, author:, limit: limit, order_mode: order_mode, verbose: verbose).perform
+  end
+
+
+  # Authors Material Type Citations
+  #
+  # @param genus_epithet [String] The genus epithet (default: Tyrannosaurus)
+  # @param species_epithet [String] The species epithet (default: rex)
+  # @param limit [nil, Integer] The optional result limit
+  # @param order_mode [nil, String] The optional sort order (ASC, DESC, nil)
+  # @param verbose [Boolean] Print headers to STDOUT
+  #
+  # @return [Array] An array with the authors' described species
+  def self.authors_material_type_citations(genus_epithet: nil, species_epithet: nil, limit: nil, order_mode: nil, verbose: false)
+    endpoint = "/v1/Authors/MaterialTypeCitations"
+    Request.new(endpoint: endpoint, method: :get, format: :json, genus_epithet:, species_epithet:, limit: limit, order_mode: order_mode, verbose: verbose).perform
+  end
+
+
+  # Authors New Species
+  #
+  # @param author [String] The author (default: Malabarba)
+  # @param status [String] The status (e.g., sp. nov.)
+  # @param limit [nil, Integer] The optional result limit
+  # @param order_mode [nil, String] The optional sort order (ASC, DESC, nil)
+  # @param verbose [Boolean] Print headers to STDOUT
+  #
+  # @return [Array] An array with the authors' new species counts
+  def self.authors_new_species(author: nil, status: nil, limit: nil, order_mode: nil, verbose: false)
+    endpoint = "/v1/Authors/NewSpecies"
+    Request.new(endpoint: endpoint, method: :get, format: :json, author:, status:, limit: limit, order_mode: order_mode, verbose: verbose).perform
+  end
+
+
+  # Authors Publication Dates
+  #
+  # @param author [String] The author (default: Agosti, D)
+  # @param limit [nil, Integer] The optional result limit
+  # @param order_mode [nil, String] The optional sort order (ASC, DESC, nil)
+  # @param verbose [Boolean] Print headers to STDOUT
+  #
+  # @return [Array] An array with the authors' publication dates
+  def self.authors_publication_dates(author: nil, limit: nil, order_mode: nil, verbose: false)
+    endpoint = "/v1/Authors/PublicationDate"
+    Request.new(endpoint: endpoint, method: :get, format: :json, author:, limit: limit, order_mode: order_mode, verbose: verbose).perform
+  end
+
+
+  # Authors Publication Journals
+  #
+  # @param author [String] The author (default: Agosti, D)
+  # @param limit [nil, Integer] The optional result limit
+  # @param order_mode [nil, String] The optional sort order (ASC, DESC, nil)
+  # @param verbose [Boolean] Print headers to STDOUT
+  #
+  # @return [Array] An array with the authors' publication journals
+  def self.authors_publication_journals(author: nil, limit: nil, order_mode: nil, verbose: false)
+    endpoint = "/v1/Authors/PublicationJournals"
+    Request.new(endpoint: endpoint, method: :get, format: :json, author:, limit: limit, order_mode: order_mode, verbose: verbose).perform
+  end
+
+
+  # Authors Publication Partners (Co-Authors)
+  #
+  # @param author [String] The author (default: Agosti, D)
+  # @param limit [nil, Integer] The optional result limit
+  # @param order_mode [nil, String] The optional sort order (ASC, DESC, nil)
+  # @param verbose [Boolean] Print headers to STDOUT
+  #
+  # @return [Array] An array with the authors' publication co-authors
+  def self.authors_publication_partners(author: nil, limit: nil, order_mode: nil, verbose: false)
+    endpoint = "/v1/Authors/PublicationPartners"
+    Request.new(endpoint: endpoint, method: :get, format: :json, author:, limit: limit, order_mode: order_mode, verbose: verbose).perform
+  end
+
+
+  # Authors Specimen Locations
+  #
+  # @param collector [String] The collector (default: Agosti)
+  # @param limit [nil, Integer] The optional result limit
+  # @param order_mode [nil, String] The optional sort order (ASC, DESC, nil)
+  # @param verbose [Boolean] Print headers to STDOUT
+  #
+  # @return [Array] An array with the authors' specimen repositories
+  def self.authors_specimen_locations(collector: nil, limit: nil, order_mode: nil, verbose: false)
+    endpoint = "/v1/Authors/SpecimenLocation"
+    Request.new(endpoint: endpoint, method: :get, format: :json, collector:, limit: limit, order_mode: order_mode, verbose: verbose).perform
+  end
+
+
+  # Authors Treatment Count
+  #
+  # @param author [String] The author (default: Linnaeus)
+  # @param limit [nil, Integer] The optional result limit
+  # @param order_mode [nil, String] The optional sort order (ASC, DESC, nil)
+  # @param verbose [Boolean] Print headers to STDOUT
+  #
+  # @return [Array] An array with the authors' specimen repositories
+  def self.authors_treatment_count(author: nil, limit: nil, order_mode: nil, verbose: false)
+    endpoint = "/v1/Authors/TreatmentCount"
+    Request.new(endpoint: endpoint, method: :get, format: :json, author:, limit: limit, order_mode: order_mode, verbose: verbose).perform
+  end
+
+
+  # Contributors Liberated Material Citations
+  #
+  # @param user [String] The user that made the contribution (default: tatiana)
+  # @param limit [nil, Integer] The optional result limit
+  # @param order_mode [nil, String] The optional sort order (ASC, DESC, nil)
+  # @param verbose [Boolean] Print headers to STDOUT
+  #
+  # @return [Array] An array with the contributors' material citations
+  def self.contributors_material_citations(user: nil, limit: nil, order_mode: nil, verbose: false)
+    endpoint = "/v1/Contributors/LiberatedMaterialCitations"
+    Request.new(endpoint: endpoint, method: :get, format: :json, user:, limit: limit, order_mode: order_mode, verbose: verbose).perform
+  end
+
+
+  # Contributors Liberated Pages
+  #
+  # @param user [String] The user that made the contribution (default: tatiana)
+  # @param limit [nil, Integer] The optional result limit
+  # @param order_mode [nil, String] The optional sort order (ASC, DESC, nil)
+  # @param verbose [Boolean] Print headers to STDOUT
+  #
+  # @return [Array] An array with the contributors' pages
+  def self.contributors_pages(user: nil, limit: nil, order_mode: nil, verbose: false)
+    endpoint = "/v1/Contributors/LiberatedPages"
+    Request.new(endpoint: endpoint, method: :get, format: :json, user:, limit: limit, order_mode: order_mode, verbose: verbose).perform
+  end
+
+
+  # Contributors Liberated Publications
+  #
+  # @param user [String] The user that made the contribution (default: tatiana)
+  # @param limit [nil, Integer] The optional result limit
+  # @param order_mode [nil, String] The optional sort order (ASC, DESC, nil)
+  # @param verbose [Boolean] Print headers to STDOUT
+  #
+  # @return [Array] An array with the contributors' publications
+  def self.contributors_publications(user: nil, limit: nil, order_mode: nil, verbose: false)
+    endpoint = "/v1/Contributors/LiberatedPublications"
+    Request.new(endpoint: endpoint, method: :get, format: :json, user:, limit: limit, order_mode: order_mode, verbose: verbose).perform
+  end
+
+
+  # Contributors Liberated Treatments
+  #
+  # @param user [String] The user that made the contribution (default: tatiana)
+  # @param limit [nil, Integer] The optional result limit
+  # @param order_mode [nil, String] The optional sort order (ASC, DESC, nil)
+  # @param verbose [Boolean] Print headers to STDOUT
+  #
+  # @return [Array] An array with the contributors' treatments
+  def self.contributors_treatments(user: nil, limit: nil, order_mode: nil, verbose: false)
+    endpoint = "/v1/Contributors/LiberatedTreatments"
+    Request.new(endpoint: endpoint, method: :get, format: :json, user:, limit: limit, order_mode: order_mode, verbose: verbose).perform
+  end
+
+
+  # Institutions Cited Materials
+  #
+  # @param collection_code [String] The collection code (default: MNHN)
+  # @param limit [nil, Integer] The optional result limit
+  # @param order_mode [nil, String] The optional sort order (ASC, DESC, nil)
+  # @param verbose [Boolean] Print headers to STDOUT
+  #
+  # @return [Array] An array with institutions' cited materials
+  def self.institutions_cited_materials(collection_code: nil, limit: nil, order_mode: nil, verbose: false)
+    endpoint = "/v1/Institutions/CitedMaterials"
+    Request.new(endpoint: endpoint, method: :get, format: :json, collection_code:, limit: limit, order_mode: order_mode, verbose: verbose).perform
+  end
+
+
+  # Institutions Distribution Range
+  #
+  # @param collection_code [String] The collection code (default: MNHN)
+  # @param limit [nil, Integer] The optional result limit
+  # @param order_mode [nil, String] The optional sort order (ASC, DESC, nil)
+  # @param verbose [Boolean] Print headers to STDOUT
+  #
+  # @return [Array] An array with institutions' distribution range
+  def self.institutions_distribution_range(collection_code: nil, limit: nil, order_mode: nil, verbose: false)
+    endpoint = "/v1/Institutions/DistributionRange"
+    Request.new(endpoint: endpoint, method: :get, format: :json, collection_code:, limit: limit, order_mode: order_mode, verbose: verbose).perform
+  end
+
+
+  # Institutions Journal Occurances
+  #
+  # @param collection_code [String] The collection code (default: MNHN)
+  # @param limit [nil, Integer] The optional result limit
+  # @param order_mode [nil, String] The optional sort order (ASC, DESC, nil)
+  # @param verbose [Boolean] Print headers to STDOUT
+  #
+  # @return [Array] An array with institutions' journal occurances
+  def self.institutions_journal_occurances(collection_code: nil, limit: nil, order_mode: nil, verbose: false)
+    endpoint = "/v1/Institutions/JournalOccurances"
+    Request.new(endpoint: endpoint, method: :get, format: :json, collection_code:, limit: limit, order_mode: order_mode, verbose: verbose).perform
+  end
+
+
+  # Institutions Specimens Stored
+  #
+  # @param collection_code [String] The collection code (default: MNHN)
+  # @param limit [nil, Integer] The optional result limit
+  # @param order_mode [nil, String] The optional sort order (ASC, DESC, nil)
+  # @param verbose [Boolean] Print headers to STDOUT
+  #
+  # @return [Array] An array with institutions' specimens stored
+  def self.institutions_specimens_stored(collection_code: nil, limit: nil, order_mode: nil, verbose: false)
+    endpoint = "/v1/Institutions/SpecimenStored"
+    Request.new(endpoint: endpoint, method: :get, format: :json, collection_code:, limit: limit, order_mode: order_mode, verbose: verbose).perform
+  end
+
+
+  # Institutions Stored Types
+  #
+  # @param collection_code [String] The collection code (default: MNHN)
+  # @param limit [nil, Integer] The optional result limit
+  # @param order_mode [nil, String] The optional sort order (ASC, DESC, nil)
+  # @param verbose [Boolean] Print headers to STDOUT
+  #
+  # @return [Array] An array with institutions' stored types
+  def self.institutions_stored_types(collection_code: nil, limit: nil, order_mode: nil, verbose: false)
+    endpoint = "/v1/Institutions/StoredTypes"
+    Request.new(endpoint: endpoint, method: :get, format: :json, collection_code:, limit: limit, order_mode: order_mode, verbose: verbose).perform
+  end
+
+
+  # Journals Cited Collections
+  #
+  # @param journal [String] The journal name (default: Phytotaxa)
+  # @param limit [nil, Integer] The optional result limit
+  # @param order_mode [nil, String] The optional sort order (ASC, DESC, nil)
+  # @param verbose [Boolean] Print headers to STDOUT
+  #
+  # @return [Array] An array with journal cited collections
+  def self.journals_cited_collections(journal: nil, limit: nil, order_mode: nil, verbose: false)
+    endpoint = "/v1/Journals/CitedCollections"
+    Request.new(endpoint: endpoint, method: :get, format: :json, journal:, limit: limit, order_mode: order_mode, verbose: verbose).perform
+  end
+
+
+  # Journals Published Figures Count
+  #
+  # @param journal [String] The journal name (default: Zootaxa)
+  # @param limit [nil, Integer] The optional result limit
+  # @param order_mode [nil, String] The optional sort order (ASC, DESC, nil)
+  # @param verbose [Boolean] Print headers to STDOUT
+  #
+  # @return [Array] An array with published figures counts
+  def self.journals_published_figures_count(journal: nil, limit: nil, order_mode: nil, verbose: false)
+    endpoint = "/v1/Journals/PublishedFiguresCount"
+    Request.new(endpoint: endpoint, method: :get, format: :json, journal:, limit: limit, order_mode: order_mode, verbose: verbose).perform
+  end
+
+
+  # Journals Published Material Distribution
+  #
+  # @param journal [String] The journal name (default: Phytotaxa)
+  # @param limit [nil, Integer] The optional result limit
+  # @param order_mode [nil, String] The optional sort order (ASC, DESC, nil)
+  # @param verbose [Boolean] Print headers to STDOUT
+  #
+  # @return [Array] An array with published material distribution counts
+  def self.journals_published_material_distribution(journal: nil, limit: nil, order_mode: nil, verbose: false)
+    endpoint = "/v1/Journals/PublishedMaterialDistribution"
+    Request.new(endpoint: endpoint, method: :get, format: :json, journal:, limit: limit, order_mode: order_mode, verbose: verbose).perform
+  end
+
+
+  # Journals Published New Species Count
+  #
+  # @param journal [String] The journal name
+  # @param limit [nil, Integer] The optional result limit
+  # @param order_mode [nil, String] The optional sort order (ASC, DESC, nil)
+  # @param verbose [Boolean] Print headers to STDOUT
+  #
+  # @return [Array] An array with published new species counts
+  def self.journals_published_new_species_count(journal: nil, limit: nil, order_mode: nil, verbose: false)
+    endpoint = "/v1/Journals/PublishedNewSpeciesCount"
+    Request.new(endpoint: endpoint, method: :get, format: :json, journal:, limit: limit, order_mode: order_mode, verbose: verbose).perform
+  end
+
+
+  # Journals Published Page Count
+  #
+  # @param journal [String] The journal name (default: )
+  # @param limit [nil, Integer] The optional result limit
+  # @param order_mode [nil, String] The optional sort order (ASC, DESC, nil)
+  # @param verbose [Boolean] Print headers to STDOUT
+  #
+  # @return [Array] An array with published page counts
+  def self.journals_published_page_count(journal: nil, limit: nil, order_mode: nil, verbose: false)
+    endpoint = "/v1/Journals/PublishedPageCount"
+    Request.new(endpoint: endpoint, method: :get, format: :json, journal:, limit: limit, order_mode: order_mode, verbose: verbose).perform
+  end
+
+
+  # Journals Published Synonyms Count
+  #
+  # @param journal [String] The journal name
+  # @param limit [nil, Integer] The optional result limit
+  # @param order_mode [nil, String] The optional sort order (ASC, DESC, nil)
+  # @param verbose [Boolean] Print headers to STDOUT
+  #
+  # @return [Array] An array with published synonyms counts
+  def self.journals_published_synonyms(journal: nil, limit: nil, order_mode: nil, verbose: false)
+    endpoint = "/v1/Journals/PublishedSynonyms"
+    Request.new(endpoint: endpoint, method: :get, format: :json, journal:, limit: limit, order_mode: order_mode, verbose: verbose).perform
+  end
+
+
+  # Journals Published Tables Count
+  #
+  # @param journal [String] The journal name
+  # @param limit [nil, Integer] The optional result limit
+  # @param order_mode [nil, String] The optional sort order (ASC, DESC, nil)
+  # @param verbose [Boolean] Print headers to STDOUT
+  #
+  # @return [Array] An array with published tables counts
+  def self.journals_published_tables(journal: nil, limit: nil, order_mode: nil, verbose: false)
+    endpoint = "/v1/Journals/PublishedTabels"  # endpoint is misspelled in the API
+    Request.new(endpoint: endpoint, method: :get, format: :json, journal:, limit: limit, order_mode: order_mode, verbose: verbose).perform
+  end
+
+
+  # Journals Published Treatment Count
+  #
+  # @param journal [String] The journal name
+  # @param limit [nil, Integer] The optional result limit
+  # @param order_mode [nil, String] The optional sort order (ASC, DESC, nil)
+  # @param verbose [Boolean] Print headers to STDOUT
+  #
+  # @return [Array] An array with published treatment counts
+  def self.journals_published_treatment_count(journal: nil, limit: nil, order_mode: nil, verbose: false)
+    endpoint = "/v1/Journals/PublishedTreatmentCount"
+    Request.new(endpoint: endpoint, method: :get, format: :json, journal:, limit: limit, order_mode: order_mode, verbose: verbose).perform
+  end
+
+
+  # Metrics Journal Data Count
+  #
+  # @param limit [nil, Integer] The optional result limit
+  # @param order_mode [nil, String] The optional sort order (ASC, DESC, nil)
+  # @param verbose [Boolean] Print headers to STDOUT
+  #
+  # @return [Array] An array with metrics data counts
+  def self.metrics_journal_data_count(limit: nil, order_mode: nil, verbose: false)
+    endpoint = "/v1/Metrics/JournalDataCount"
+    Request.new(endpoint: endpoint, method: :get, format: :json, limit: limit, order_mode: order_mode, verbose: verbose).perform
+  end
+
+  
+  # Metrics User Contribution Count
+  #
+  # @param limit [nil, Integer] The optional result limit
+  # @param order_mode [nil, String] The optional sort order (ASC, DESC, nil)
+  # @param verbose [Boolean] Print headers to STDOUT
+  #
+  # @return [Array] An array with metrics data counts
+  def self.metrics_user_contribution_count(limit: nil, order_mode: nil, verbose: false)
+    endpoint = "/v1/Metrics/UserContributionCount"
+    Request.new(endpoint: endpoint, method: :get, format: :json, limit: limit, order_mode: order_mode, verbose: verbose).perform
+  end
+
+
+  # Specimens With Genes
+  #
+  # @param genus_epithet [String] The genus (default: Exobasidium)
+  # @param limit [nil, Integer] The optional result limit
+  # @param order_mode [nil, String] The optional sort order (ASC, DESC, nil)
+  # @param verbose [Boolean] Print headers to STDOUT
+  #
+  # @return [Array] An array with the authors' specimen repositories
+  def self.specimens_with_genes(genus_epithet: nil, limit: nil, order_mode: nil, verbose: false)
+    endpoint = "/v1/Authors/SpecimenWithGenes"  # Is this endpoint supposed to be in authors?
+    Request.new(endpoint: endpoint, method: :get, format: :json, genus_epithet:, limit: limit, order_mode: order_mode, verbose: verbose).perform
+  end
+
+
+  # Taxon Materials Citations
+  #
+  # @param genus_epithet [String] The genus of the treatment
+  # @param species_epithet [String] The species of the treatment
+  # @param limit [nil, Integer] The optional result limit
+  # @param order_mode [nil, String] The optional sort order (ASC, DESC, nil)
+  # @param verbose [Boolean] Print headers to STDOUT
+  #
+  # @return [Array] An array with taxon materials citations
+  def self.taxon_materials_citations(genus_epithet: nil, species_epithet: nil, limit: nil, order_mode: nil, verbose: false)
+    endpoint = "/v1/Taxon/MaterialCitations"
+    Request.new(endpoint: endpoint, method: :get, format: :json, genus_epithet: genus_epithet, species_epithet: species_epithet,
                 limit: limit, order_mode: order_mode, verbose: verbose).perform
+  end
+
+  # Taxon Occurance By Material Citation
+  #
+  # @param limit [nil, Integer] The optional result limit
+  # @param order_mode [nil, String] The optional sort order (ASC, DESC, nil)
+  # @param verbose [Boolean] Print headers to STDOUT
+  #
+  # @return [Array] An array with taxon occurance by material citation results
+  def self.taxon_occurance_by_materials_citation(limit: nil, order_mode: nil, verbose: false)
+    endpoint = "/v1/Taxon/OccuranceByMaterialCitation"
+    Request.new(endpoint: endpoint, method: :get, format: :json, limit: limit, order_mode: order_mode, verbose: verbose).perform
+  end
+
+  # Taxon Specimens In Collections
+  #
+  # @param genus_epithet [String] The genus of the treatment
+  # @param limit [nil, Integer] The optional result limit
+  # @param order_mode [nil, String] The optional sort order (ASC, DESC, nil)
+  # @param verbose [Boolean] Print headers to STDOUT
+  #
+  # @return [Array] A array of taxon specimens in collections results
+  def self.taxon_specimens_in_collections(genus_epithet: nil, limit: nil, order_mode: nil, verbose: false)
+    endpoint = "/v1/Taxon/SpecimensInCollections"
+    Request.new(endpoint: endpoint, method: :get, format: :json, genus_epithet: genus_epithet, limit: limit, order_mode: order_mode, verbose: verbose).perform
+  end
+
+  # Taxon Treatments for taxon
+  #
+  # @param genus_epithet [String] The genus of the treatment
+  # @param species_epithet [String] The species of the treatment
+  # @param limit [nil, Integer] The optional result limit
+  # @param order_mode [nil, String] The optional sort order (ASC, DESC, nil)
+  # @param verbose [Boolean] Print headers to STDOUT
+  #
+  # @return [Array] An array of taxon treatments for taxon results
+  def self.taxon_treatments_for_taxon(genus_epithet: nil, species_epithet: nil, limit: nil, order_mode: nil, verbose: false)
+    endpoint = "/v1/Taxon/TreatmentsForTaxon"
+    Request.new(endpoint: endpoint, method: :get, format: :json, genus_epithet: genus_epithet, species_epithet: species_epithet,
+                limit: limit, order_mode: order_mode, verbose: verbose).perform
+  end
+
+
+  # Taxon Treatments With Keys
+  #
+  # @param genus_epithet [String] The genus of the treatment
+  # @param limit [nil, Integer] The optional result limit
+  # @param order_mode [nil, String] The optional sort order (ASC, DESC, nil)
+  # @param verbose [Boolean] Print headers to STDOUT
+  #
+  # @return [Array] A array of taxon specimens in collections results
+  def self.taxon_treatments_with_keys(genus_epithet: nil, limit: nil, order_mode: nil, verbose: false)
+    endpoint = "/v1/Taxon/TreatmentsWithKeys"
+    Request.new(endpoint: endpoint, method: :get, format: :json, genus_epithet: genus_epithet, limit: limit, order_mode: order_mode, verbose: verbose).perform
+  end
+
+
+  # Taxon Treatments for taxon
+  #
+  # @param genus_epithet [String] The genus of the treatment
+  # @param species_epithet [String] The species of the treatment
+  # @param limit [nil, Integer] The optional result limit
+  # @param order_mode [nil, String] The optional sort order (ASC, DESC, nil)
+  # @param verbose [Boolean] Print headers to STDOUT
+  #
+  # @return [Array] A array of taxon treatments with keys
+  def self.treatments_fetch(uuid:, verbose: false)
+    endpoint = "/v1/Treatments/fetch"
+    Request.new(endpoint: endpoint, method: :get, format: :xml, uuid:, verbose: verbose).perform
+  end
+
+
+  # Search treatments
+  #
+  # @param kingdom_epithet [nil, String] The kingdom to search (optional)
+  # @param phylum_epithet [nil, String] The phylum to search (optional)
+  # @param class_epithet [nil, String] The class to search (optional)
+  # @param order_epithet [nil, String] The order to search (optional)
+  # @param family_epithet [nil, String] The family to search (optional)
+  # @param genus_epithet [nil, String] The genus to search (optional)
+  # @param species_epithet [nil, String] The species to search (optional)
+  # @param limit [nil, String] The search result limit (optional)
+  # @param verbose [Boolean] Print headers to STDOUT
+  #
+  # @return [Array] 
+  def self.treatments_search(kingdom_epithet: nil, phylum_epithet: nil, class_epithet: nil, order_epithet: nil, family_epithet: nil, genus_epithet: nil, species_epithet: nil, limit: nil, order_mode: nil, verbose: false)
+    endpoint = "/v1/Treatments/search"
+    Request.new(endpoint: endpoint, method: :get, format: :json, kingdom_epithet:, phylum_epithet:, class_epithet:, order_epithet:, family_epithet:, genus_epithet:, species_epithet:, limit:, order_mode:, verbose: verbose).perform
+  end
+
+
+  # Search treatments by DOI
+  #
+  # @param doi [String] The DOI of the treatment to fetch (required)
+  # @param verbose [Boolean] Print headers to STDOUT
+  #
+  # @return [Hash] The treatment data as a hash (converted from XML)
+  def self.treatments_search_by_doi(doi:, verbose: false)
+    endpoint = "/v1/Treatments/searchByDOI"
+    Request.new(endpoint: endpoint, method: :get, format: :json, doi:, verbose: verbose).perform
+  end
+
+  # Get a treatment summary
+  #
+  # @param uuid [String] The UUID of the treatment summary to fetch (required)
+  # @param verbose [Boolean] Print headers to STDOUT
+  #
+  # @return [Hash] The treatment data as a hash
+  def self.treatments_summary(uuid:, verbose: false)
+    endpoint = "/v1/Treatments/summary"
+    Request.new(endpoint: endpoint, method: :get, format: :json, uuid:, verbose: verbose).perform
   end
 
   # Ping the API (check if the service is alive)

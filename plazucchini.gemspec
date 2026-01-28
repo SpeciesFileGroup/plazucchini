@@ -37,4 +37,5 @@ Gem::Specification.new do |s|
   s.add_runtime_dependency "faraday", "~> 2.2"
   s.add_runtime_dependency "faraday-follow_redirects", "~> 0.1"
   s.add_runtime_dependency "multi_json", "~> 1.15"
+  s.add_runtime_dependency "nokogiri", "~> 1.16"
 end
