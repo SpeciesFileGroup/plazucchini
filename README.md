@@ -1,6 +1,6 @@
 # Plazucchini
 
-Plazucchini is a Ruby wrapper on the [Plazi](https://api.plazi.org) API. Code follows the spirit/approach of the Gem [serrano](https://github.com/sckott/serrano), and indeed much of the wrapping utility is copied 1:1 from that repo, thanks [@sckott](https://github.com/sckott).
+Plazucchini is a Ruby wrapper on the [Plazi's TreatmentBank](https://api.plazi.org) API. Code follows the spirit/approach of the Gem [serrano](https://github.com/sckott/serrano), and indeed much of the wrapping utility is copied 1:1 from that repo, thanks [@sckott](https://github.com/sckott).
 
 ## Installation
 
@@ -19,6 +19,15 @@ Or install it yourself as:
     $ gem install plazucchini
 
 ## Usage
+
+All Plazi API endpoints are wrapped. Please see the tests for usage examples. Here are a few examples:
+
+### [Search by DOI](http://api.plazi.org/GgSrvApi/v1#Treatments.searchByDOI)
+
+Get treatments for a taxon:
+```ruby
+Plazucchini.treatments_search_by_doi(doi: '10.5281/zenodo.8117062', limit: 1)
+```
 
 ### [Treatments for Taxon](http://api.plazi.org/GgSrvApi/v1#Treatments.fetch)
 

@@ -2,7 +2,7 @@
 
 require 'test_helper'
 
-class JournalsPublishedMaterialDistribution < Test::Unit::TestCase
+class JournalsPublishedMaterialDistributionTest < Test::Unit::TestCase
   def test_journals_published_material_distribution
     VCR.use_cassette('journals_published_material_distribution') do
       result = Plazucchini.journals_published_material_distribution(journal: 'Acarologia', limit: 1)

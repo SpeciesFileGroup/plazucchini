@@ -2,7 +2,7 @@
 
 require 'test_helper'
 
-class InstitutionsDistributionRange < Test::Unit::TestCase
+class InstitutionsDistributionRangeTest < Test::Unit::TestCase
   def test_institutions_distribution_range
     VCR.use_cassette('institutions_distribution_range') do
       result = Plazucchini.institutions_distribution_range(collection_code: 'INHS', limit: 1)

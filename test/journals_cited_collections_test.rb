@@ -2,7 +2,7 @@
 
 require 'test_helper'
 
-class JournalsCitedCollections < Test::Unit::TestCase
+class JournalsCitedCollectionsTest < Test::Unit::TestCase
   def test_journals_cited_collections
     VCR.use_cassette('journals_cited_collections') do
       result = Plazucchini.journals_cited_collections(journal: 'Zootaxa', limit: 1)

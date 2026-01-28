@@ -2,7 +2,7 @@
 
 require 'test_helper'
 
-class AuthorsPublicationDates < Test::Unit::TestCase
+class AuthorsPublicationDatesTest < Test::Unit::TestCase
   def test_authors_publication_dates
     VCR.use_cassette('authors_publication_dates') do
       result = Plazucchini.authors_publication_dates(author: 'Mockford', limit: 1)

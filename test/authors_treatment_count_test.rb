@@ -2,7 +2,7 @@
 
 require 'test_helper'
 
-class AuthorsTreatmentCount < Test::Unit::TestCase
+class AuthorsTreatmentCountTest < Test::Unit::TestCase
   def test_authors_treatment_count
     VCR.use_cassette('authors_treatment_count') do
       result = Plazucchini.authors_treatment_count(author: 'Mockford', limit: 1)

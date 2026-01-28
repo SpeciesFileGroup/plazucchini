@@ -2,7 +2,7 @@
 
 require 'test_helper'
 
-class AuthorsDescribedSpecies < Test::Unit::TestCase
+class AuthorsDescribedSpeciesTest < Test::Unit::TestCase
   def test_authors_described_species
     VCR.use_cassette('authors_described_species') do
       result = Plazucchini.authors_described_species(author: 'Mockford, Edward L.', limit: 1)

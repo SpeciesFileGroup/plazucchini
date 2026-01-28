@@ -2,7 +2,7 @@
 
 require 'test_helper'
 
-class ContributorsPublications < Test::Unit::TestCase
+class ContributorsPublicationsTest < Test::Unit::TestCase
   def test_contributors_publications
     VCR.use_cassette('contributors_publications') do
       result = Plazucchini.contributors_publications(user: 'admin', limit: 1)

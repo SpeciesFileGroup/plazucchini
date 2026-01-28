@@ -2,7 +2,7 @@
 
 require 'test_helper'
 
-class InstitutionsCitedMaterials < Test::Unit::TestCase
+class InstitutionsCitedMaterialsTest < Test::Unit::TestCase
   def test_institutions_cited_materials
     VCR.use_cassette('institutions_cited_materials') do
       result = Plazucchini.institutions_cited_materials(collection_code: 'INHS', limit: 1)

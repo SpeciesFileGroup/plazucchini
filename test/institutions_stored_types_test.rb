@@ -2,7 +2,7 @@
 
 require 'test_helper'
 
-class InstitutionsStoredTypes < Test::Unit::TestCase
+class InstitutionsStoredTypesTest < Test::Unit::TestCase
   def test_institutions_stored_types
     VCR.use_cassette('institutions_stored_types') do
       result = Plazucchini.institutions_stored_types(collection_code: 'INHS', limit: 1)

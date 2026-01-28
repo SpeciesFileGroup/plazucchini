@@ -8,8 +8,8 @@ Gem::Specification.new do |s|
   s.authors       = ["Geoff Ower"]
   s.email         = ["gdower@illinois.edu"]
 
-  s.summary       = "Plazi API Client"
-  s.description   = "plazucchini is a low-level wrapper around the Plazi API for TreatmentBank."
+  s.summary       = "Plazi TreatmentBank API Client"
+  s.description   = "plazucchini is a low-level wrapper around the Plazi TreatmentBank API."
   s.homepage      = "https://github.com/SpeciesFileGroup/plazucchini"
   s.license       = "MIT"
   s.required_ruby_version = ">= 2.5.0"

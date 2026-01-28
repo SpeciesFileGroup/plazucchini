@@ -2,7 +2,7 @@
 
 require 'test_helper'
 
-class AuthorsNewSpecies < Test::Unit::TestCase
+class AuthorsNewSpeciesTest < Test::Unit::TestCase
   def test_authors_new_species
     VCR.use_cassette('authors_new_species') do
       result = Plazucchini.authors_new_species(author: 'Mockford', status: 'sp. nov.', limit: 1)

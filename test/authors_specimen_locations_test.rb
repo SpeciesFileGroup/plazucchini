@@ -2,7 +2,7 @@
 
 require 'test_helper'
 
-class AuthorsSpecimenLocations < Test::Unit::TestCase
+class AuthorsSpecimenLocationsTest < Test::Unit::TestCase
   def test_authors_specimen_locations
     VCR.use_cassette('authors_specimen_locations') do
       result = Plazucchini.authors_specimen_locations(collector: 'Mockford', limit: 1)

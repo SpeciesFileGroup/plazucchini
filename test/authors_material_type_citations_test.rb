@@ -2,7 +2,7 @@
 
 require 'test_helper'
 
-class AuthorsMaterialTypeCitations < Test::Unit::TestCase
+class AuthorsMaterialTypeCitationsTest < Test::Unit::TestCase
   def test_authors_material_type_citations
     VCR.use_cassette('authors_material_type_citations') do
       result = Plazucchini.authors_material_type_citations(genus_epithet: 'Trichadenotecnum', species_epithet: 'aconcinnum', limit: 1)
